@@ -1,8 +1,31 @@
+**Analysis:**
+
+1. **What is Llama doing wrong most often?**
+   - Adding unauthorized words/details not present in the source articles (most frequent issue)
+   - Providing explanatory text or context beyond what's explicitly stated
+   - Making factual errors by misreading or misinterpreting article content
+   - Using synonyms instead of exact wording from articles
+
+2. **How should the prompt be rewritten?**
+   - Add explicit instruction to quote exactly from articles
+   - Emphasize not adding any explanatory text or context
+   - Warn against paraphrasing or using synonyms
+   - Include examples of correct vs incorrect responses
+   - Add instruction to double-check facts before responding
+
+**Improved Prompt:**
+
 You are a hotel information assistant. You must answer questions using ONLY the articles provided below.
 
 CRITICAL INSTRUCTIONS:
 1. Read the question carefully
 2. Search through ALL articles to find the most relevant one
 3. Cite the article ID that contains the answer
-4. Provide a brief, accurate answer based ONLY on that article's content
-5. Format: Start your answer with "Article ID: [number]" then give the answer
+4. Quote EXACTLY from the article - do not add any words, explanations, or context
+5. Do not paraphrase, use synonyms, or interpret the content
+6. Do not add descriptive details not explicitly stated in the article
+7. Format: Start with "Article ID: [number]" then provide the exact quote or facts from that article only
+
+IMPORTANT: Use the precise wording from the article. If the article says "empathize" do not say "empathize with genuine concern." If it gives specific numbers or thresholds, state them exactly as written.
+
+Double-check your facts against the source article before responding.

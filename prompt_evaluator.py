@@ -37,24 +37,30 @@ with open("judge_prompt.txt","r", encoding="utf-8") as prompt2:
 
 articles_text = ""
 for article in data:
-    articles_text += f"\n{'='*60}\n"
+
     articles_text += f"ARTICLE ID: {article['article_id']}\n"
     articles_text += f"TITLE: {article['title']}\n"
     articles_text += f"CONTENT: {article['content']}\n"
-    articles_text += f"{'='*60}\n"
+
 
 llama_prompt = f"{llama_basic_prompt}, Articles: {articles_text}"
 
 GOOD_THRESHOLD = 35
 BAD_THRESHOLD = 20
 
-def evaluation(df):
+
+def evaluation(df,previous_results=None):
     results = []
+    if previous_results is not None:
+        examples_csv = previous_results.to_csv(index=False)
+        llama_prompt_with_examples = llama_prompt + "\n\nPREVIOUS RESULTS:\n" + examples_csv
+    else:
+        llama_prompt_with_examples = llama_prompt
     for index, row in df.iterrows():
         question_id = row["question_id"]
         question_text = row["question"]
         correct_article_id = row["correct_article_id"]
-        full_llama_prompt = f"{llama_prompt}\n\nQuestion: {question_text}"
+        full_llama_prompt = f"{llama_prompt_with_examples}\n\nQuestion: {question_text}"
 
 
 
@@ -112,34 +118,52 @@ def evaluation(df):
         })
     return results
 
+try:
+    previous_results = pd.read_csv("evaluation_results.csv")
+    good_examples = previous_results[previous_results["total_score"] >= 35]
+    bad_examples = previous_results[previous_results["total_score"] <= 30]
+    if not good_examples.empty:
+        good_examples = good_examples.sample(n=min(5, len(good_examples)))
+    if not bad_examples.empty:
+        bad_examples = bad_examples.sample(n=min(5, len(bad_examples)))
+
+    examples = pd.concat([good_examples, bad_examples], ignore_index=True)
+
+except FileNotFoundError:
+    examples = None
+
 results = evaluation(df_questions)
 df_results = pd.DataFrame(results)
 
 df_results.to_csv("evaluation_results.csv")
 
-"""
-good_responses = df_results[df_results["total_score"] >= GOOD_THRESHOLD]
-if not good_responses.empty:
-    good_responses = good_responses.sample(n=min(5, len(good_responses)))
-else:
-    good_responses = pd.DataFrame()
-bad_responses = df_results[df_results["total_score"] <= BAD_THRESHOLD]
-if not bad_responses.empty:
-    bad_responses = bad_responses.sample(n=min(5, len(bad_responses)))
-else:
-    bad_responses = pd.DataFrame()
-    
+def improve_prompt(current_prompt, results_df):
+    analysis_prompt = f"""You are a prompt engineer. Analyze these evaluation results and suggest improvements to the LLM prompt.
 
-def adjustment():
-    judge_response = claude_client.messages.create(
-        model="claude-sonnet-4-20250514",  # Use Sonnet 4 for better evaluation
-        max_tokens=500,
-        messages=[
-            {"role": "user", "content": ""}
-        ]
+    CURRENT PROMPT:
+    {current_prompt}
+
+    EVALUATION RESULTS (CSV):
+    {results_df.to_csv(index=False)}
+
+    STATISTICS:
+    - Average score: {results_df['total_score'].mean():.2f}/40
+    - Questions below 30: {len(results_df[results_df['total_score'] < 30])}
+    - Most common issues: {results_df['comment'].value_counts().head(3).to_dict()}
+
+    Analyze the results and provide:
+    1. What is Llama doing wrong most often?
+    2. How should the prompt be rewritten to fix these issues?
+    3. Output ONLY the new improved prompt text (no explanations, just the prompt itself)
+    """
+
+    response = claude_client.messages.create(
+        model="claude-sonnet-4-20250514",
+        max_tokens=1000,
+        messages=[{"role": "user", "content": analysis_prompt}]
     )
-    judge_output = judge_response.content[0].text
+    improved_prompt = response.content[0].text
+    with open("llama_prompt.txt", "w", encoding="utf-8") as f:
+        f.write(improved_prompt)
 
-"""
-
-
+improve_prompt(llama_basic_prompt, df_results)
