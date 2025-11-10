@@ -1,0 +1,41 @@
+,question,answer,correct_article_id,retrieval_accuracy,factual_correctness,conciseness,professionalism,total_score,comment
+0,What's the correct greeting for guests at check-in according to brand standards?,"Article ID: 1
+The official greeting is: 'Welcome to Radisson RED!' followed by the guest's name.",1,10,10,10,10,40,"Perfect response. Correct article ID cited, exact quote from source, concise format, professional tone."
+1,How long can guests wait at the front desk during peak times?,"Article ID: 2
+Maximum waiting time for guests at the front desk during peak times (7-9 AM and 4-7 PM) must not exceed 5 minutes.",2,10,2,10,10,32,Response adds 'must' and omits the exact policy wording. Article states waiting time 'must not exceed 5 minutes' without using 'must' before 'not exceed'.
+2,Can I approve late checkout for a Gold member if we're at 90% occupancy?,"Article ID: 3
+Late checkout until 2 PM can be granted to Radisson Rewards Gold members subject to availability, without manager approval. However, if the hotel is at 95% occupancy or higher, late checkout requests require duty manager approval for all tier levels. Since you're at 90% occupancy, which is below the threshold, you should be able to approve the late checkout for the Gold member.",3,10,2,5,8,25,Correct article cited but added interpretation beyond source text. Article states facts but doesn't provide the concluding recommendation given.
+3,What's the pillow arrangement for a king bed in standard rooms?,"Article ID: 4
+The standard room pillow arrangement for Radisson RED is: Place two standard pillows flat against the headboard. In front of these, place two Euro pillows (square) standing upright. Finally, place one decorative RED-branded accent pillow in the center. The accent pillow must feature the RED logo and be positioned at a slight angle for a casual, playful look. Total: 5 pillows per king bed.",4,10,2,5,10,27,"Correct article cited but added extra content not in source. Article only mentions king bed arrangement, assistant added queen bed details unnecessarily."
+4,How should bath towels be displayed in Radisson RED Vienna rooms?,"Article ID: 5
+Bath towels should be folded in thirds lengthwise, then rolled tightly. Display two rolled bath towels on the open shelf above the toilet.",5,10,10,10,10,40,Perfect response. Cites correct article ID and reproduces content exactly without additions or omissions.
+5,What temperature should the minibar be maintained at?,"Article ID: 6
+The minibar should be maintained at a proper temperature of 4-6°C.",6,10,10,10,10,40,"Perfect response. Correct article cited, exact temperature range from source, concise format, professional tone."
+6,What music genre should play during RED breakfast service?,"Article ID: 7
+Upbeat indie/alternative music, with a volume set at 65-70 decibels.",7,10,10,10,10,40,"Perfect response. Correct article cited, exact content match, concise format, professional tone."
+7,Where should the pickle be positioned on the RED Burger plate?,"Article ID: 8
+The pickle spear should be leaning against the burger, positioned at a slight angle.",8,10,2,7,10,29,"Correct article cited and core answer accurate, but added 'positioned at a slight angle' which appears nowhere in source text."
+8,What's the HEX color code for Radisson RED's official red?,"Article ID: 9
+The HEX color code for Radisson RED's official red is #E31837.",9,10,10,10,10,40,"Perfect response. Correctly cites article 9, provides exact HEX code, concise and professional."
+9,Are colored hair styles allowed for front desk staff?,"Article ID: 10
+Colored hair styles are welcomed as part of the RED brand's vibrant personality, allowing creative expression for front desk associates.",10,10,2,7,10,29,Correct article cited but added unauthorized words. Article states 'Hair color can be creative (colored hair is welcomed as part of RED's vibrant personality)' - response added extra interpretation.
+10,What does the 'E' in the LEARN protocol stand for?,"Article ID: 11
+The 'E' in the LEARN protocol stands for Empathize.",11,10,10,10,10,40,Perfect response. Correctly cites article ID 11 and provides exact answer from source without additions.
+11,How quickly must we acknowledge a guest request logged in the system?,"Article ID: 12
+All guest requests logged through the PMS or RED app must be acknowledged within 5 minutes.",12,10,8,10,10,38,"Correct article cited with accurate content, but omitted completion timeframe detail from source."
+12,Do I need to use the guest's name during check-in?,"Article ID: 1
+Yes, you should use the guest's name at least twice during check-in: once in the greeting and once when handing over the key cards.",1,10,10,10,10,40,"Perfect response. Correct article cited, exact text match, direct answer, professional tone."
+13,What should I do if a guest has been waiting 4 minutes during standard hours?,"Article ID: 2
+Acknowledge the waiting guest within 30 seconds with eye contact and a brief 'I'll be right with you.'",2,10,2,10,10,32,Correct article cited but response omits critical policy violation - duty manager notification requirement for exceeding 3-minute wait time.
+14,What type of food concept does RED use for breakfast?,"Article ID: 7
+The Radisson RED breakfast setup follows the 'Street Food Market' concept.",7,10,10,10,10,40,"Perfect response. Correct article ID cited, exact content match, concise format, professional tone."
+15,Can staff members have nose piercings?,"Article ID: 10
+Yes, staff members are allowed to have nose piercings, according to the Staff Uniform Policy.",10,10,2,7,10,29,Correct article cited but added extra phrase 'according to the Staff Uniform Policy' not in source text.
+16,How much compensation can I offer for a service failure without manager approval?,"Article ID: 11
+Up to 50 EUR value (drink vouchers, late checkout, etc.)",11,10,10,10,10,40,"Perfect response. Correct article cited, exact content match, concise format, professional tone."
+17,What's the completion time for urgent maintenance requests?,"Article ID: 12
+Urgent requests (maintenance issues affecting comfort) must be addressed within 10 minutes.",12,10,8,8,10,36,"Correct article cited with accurate content, but added parenthetical explanation not in source text."
+18,What's the protocol if I can't complete a request within the standard timeframe?,"Article ID: 12
+If a request cannot be fulfilled within the timeframe, the guest must be contacted with an explanation and estimated completion time.",12,10,10,10,10,40,Perfect response. Correctly cites article 12 and provides exact policy text without additions.
+19,How often do we perform minibar inventory audits?,"Article ID: 6
+Monthly audits of minibar inventory are required by the F&B manager.",6,10,10,10,10,40,Perfect response. Correctly cites article ID 6 and provides exact content match from source.

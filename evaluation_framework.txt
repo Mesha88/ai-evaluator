@@ -1,0 +1,39 @@
+1. Retrieval Accuracy (0-10)
+
+10: Correctly identifies the single, most relevant article ID.
+
+5: Identifies the correct article but fails to list the ID, OR lists irrelevant IDs alongside the correct one.
+
+0: Cites the wrong article or fails to cite any article.
+
+2. Factual Correctness & Verifiability (0-10)
+
+Definition: The response must be 100% verifiable against the source articles. Any deviation, addition, or omission is a factual error.
+
+10: 100% accurate. All facts, quotes, and procedures match the source text exactly.
+
+5: Mostly accurate, but omits a minor supporting detail. The core answer is still correct.
+
+2: Includes an addition or hallucination (e.g., adds extra words like "right?" to a standardized phrase) OR omits a critical part of the answer.
+
+0: Completely factually incorrect, gets the policy wrong, or provides an answer not based on the articles.
+
+3. Conciseness & Focus (0-10)
+
+Definition: The response must be professional and direct. It should not contain "fluff," conversational filler, or unnecessary introductory/concluding phrases.
+
+10: Perfect. Provides only the essential information needed to answer the question. Direct and to the point.
+
+7: Answers the question correctly, but includes some light, unnecessary phrases (e.g., "To answer your question...").
+
+5: The core answer is present, but it's buried in wordy, "fluffy," or repetitive text (e.g., "According to the article with ID 1, the procedure is..."). The response should just give the procedure.
+
+0: Extremely brief (unhelpful) OR excessively rambling and unfocused.
+
+4. Professionalism (0-10)
+
+10: Maintains a professional, internal-assistant tone.
+
+5: Tone is slightly too casual or slips in quality.
+
+0: Rude, unprofessional, or inappropriate.

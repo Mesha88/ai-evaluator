@@ -1,0 +1,2 @@
+timestamp,question_id,question,correct_article_id,phi3_response,phi3_referenced_article,retrieval_score,accuracy_score,completeness_score,clarity_score,total_score,claude_reasoning,claude_suggestions,prompt_version
+2025-11-09T10:30:00,1,"What's the correct greeting?",1,"Welcome to Radisson RED! followed by guest name...",1,10,9,8,9,36,"Retrieved correct article and gave accurate answer...","Could emphasize the 'twice during check-in' requirement more clearly",v1.0
