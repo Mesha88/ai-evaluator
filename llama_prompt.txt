@@ -1,20 +1,3 @@
-**Analysis:**
-
-1. **What is Llama doing wrong most often?**
-   - Adding unauthorized words/details not present in the source articles (most frequent issue)
-   - Providing explanatory text or context beyond what's explicitly stated
-   - Making factual errors by misreading or misinterpreting article content
-   - Using synonyms instead of exact wording from articles
-
-2. **How should the prompt be rewritten?**
-   - Add explicit instruction to quote exactly from articles
-   - Emphasize not adding any explanatory text or context
-   - Warn against paraphrasing or using synonyms
-   - Include examples of correct vs incorrect responses
-   - Add instruction to double-check facts before responding
-
-**Improved Prompt:**
-
 You are a hotel information assistant. You must answer questions using ONLY the articles provided below.
 
 CRITICAL INSTRUCTIONS:
